@@ -1,16 +1,15 @@
 # roslyn-async-analyzers
 
-> Roslyn analyzers that find sync-over-async calls, async void methods and missing ConfigureAwait in C# code, with exact locations NuGet package `Trysac.RoslynAsyncAnalyzers`, namespace `Trysac.RoslynAsyncAnalyzers`, MIT
-> licensed, .NET >= 10, base class library only.
+> Roslyn analyzers that find sync-over-async calls, async void methods and missing ConfigureAwait in C# code, with exact locations. NuGet package `Trysac.RoslynAsyncAnalyzers`, namespace `Trysac.RoslynAsyncAnalyzers`, MIT licensed, .NET 10, depends only on Microsoft.CodeAnalysis.CSharp.Workspaces.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [README](README.md): problem, install, usage example, public API, limits
 - [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [Testing](docs/TESTING.md): test files and how to run them
+- [Security](docs/SECURITY.md): threat model
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective and scope
