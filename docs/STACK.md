@@ -4,22 +4,15 @@
 
 | Tool | Why |
 |---|---|
-| .NET 10 (LTS) + C# 14 | `net10.0`, nullable reference types; the SDK version is pinned in `global.json`. |
-| dotnet CLI + MSBuild | The standard build; shared settings in `Directory.Build.props`, one solution `Library.sln`. |
-| dotnet format | Whitespace, code style (`.editorconfig`) and analyzer fixes; no options to argue about. |
-| .NET analyzers (`latest-recommended`) | Quality, reliability and security rules plus code style in the build, warnings as errors. |
-| xUnit + FsCheck | Example-based and property-based tests. |
-| coverlet | Line coverage of the library; the gate reads its Cobertura report. |
-| NuGet lock files | `packages.lock.json` per project, restored in locked mode: reproducible builds. |
-| Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over the lock files. |
-| gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| .NET 10 + C# 14 | `net10.0` target with nullable reference types. |
+| Microsoft.CodeAnalysis.CSharp.Workspaces 5.0.0 | Roslyn APIs for analyzers and the code fix; the only dependency, within the allowed range `>=5.0,<5.1`. |
+| dotnet CLI and MSBuild | Standard build and test; one solution `Library.sln`. |
+| xUnit and FsCheck | Example-based and property-based tests. |
+| NuGet lock files | `packages.lock.json` restored in locked mode. |
 
 ## Discarded
 
 | Tool | Why not |
 |---|---|
-| `AnalysisMode` All | Hundreds of style-only rules that fight generated code; `latest-recommended` keeps the rules that find bugs. |
-| StyleCop.Analyzers | `dotnet format` and `.editorconfig` cover layout without another package. |
-| Central package management | One library and one test project; each project lists its own packages. |
-| Shell scripts for gates | Not portable to Windows; the gates are a C# program in `scripts/Check/`. |
+| `AnalysisMode` All | Many style-only rules that do not find bugs. |
+| StyleCop.Analyzers | `.editorconfig` and `dotnet format` cover layout. |
